@@ -1,0 +1,7 @@
+node_modules/
+.remotion/
+build/
+public/audio/voice-raw/
+out/
+public/audio/score.wav
+public/audio/teaser.wav
