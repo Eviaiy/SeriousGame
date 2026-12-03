@@ -4,7 +4,8 @@
   "scripts": {
     "studio": "remotion studio",
     "audio": "node scripts/make-audio.mjs",
-    "render": "node scripts/make-audio.mjs && node scripts/render.mjs"
+    "render": "node scripts/make-audio.mjs && node scripts/render.mjs",
+    "render:teaser": "node scripts/make-audio-teaser.mjs && node scripts/render.mjs out/teaser.mp4 Teaser"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.548",

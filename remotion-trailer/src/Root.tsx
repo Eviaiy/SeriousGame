@@ -14,6 +14,7 @@ import {Message} from './scenes/Message';
 import {Call} from './scenes/Call';
 import {End} from './scenes/End';
 import {Voice, duck} from './Voice';
+import {Teaser, T_FPS, T_TOTAL} from './teaser/Teaser';
 
 loadFont('normal', {weights: ['400', '500', '600', '700', '800'], subsets: ['latin', 'latin-ext']});
 
@@ -48,6 +49,7 @@ export const Trailer: React.FC<{music: boolean; voice?: boolean}> = ({music, voi
 export const Root: React.FC = () => (
   <>
     <Composition id="Trailer" component={Trailer} durationInFrames={Math.round(starts.total * FPS)} fps={FPS} width={1920} height={1080} defaultProps={{music: true}} />
+    <Composition id="Teaser" component={Teaser} durationInFrames={Math.round(T_TOTAL * T_FPS)} fps={T_FPS} width={1920} height={1080} defaultProps={{music: true, voice: true}} />
     {/* first 75 s with voice-over: cold open → go-live → signals → escalation & reveal */}
     <Composition id="VoSample" component={Trailer} durationInFrames={Math.round(starts.dgfip * FPS)} fps={FPS} width={1920} height={1080} defaultProps={{music: true, voice: true}} />
     {SCENES.map(([k, d]) => (
