@@ -26,6 +26,8 @@ const io = new Server(server, { cors: { origin: true, credentials: true } });
 app.set('trust proxy', 1); // derrière le proxy Render : IP et protocole réels
 app.use(express.json({ limit: '256kb' }));
 app.use(express.static(PUBLIC_DIR, { extensions: ['html'] }));
+app.get('/marseille', (req, res) => res.redirect('/?edition=marseille'));
+app.get('/paris', (req, res) => res.redirect('/?edition=paris'));
 
 /* ------------------------------------------------ accès super animateur (opt) */
 
@@ -231,6 +233,7 @@ app.post('/api/sessions', requirePass, (req, res) => {
       code: session.code,
       superKey: session.superKey,
       name: session.name,
+      edition: session.edition || 'marseille',
       teams: session.teams.map((t) => ({ id: t.id, name: t.name, adminCode: t.adminCode })),
     });
   } catch (err) {
@@ -253,6 +256,7 @@ app.get('/api/sessions', requirePass, (req, res) => {
       sessionId: session.id,
       code: session.code,
       name: session.name,
+      edition: session.edition || 'marseille',
       facilitator: session.facilitator,
       status: session.status,
       teamCount: session.teams.length,
@@ -277,6 +281,7 @@ app.post('/api/super-admin', requirePass, (req, res) => {
       code: session.code,
       superKey: session.superKey,
       name: session.name,
+      edition: session.edition || 'marseille',
     });
   } catch (err) {
     sendError(res, err);
@@ -292,6 +297,7 @@ app.get('/api/sessions/:code', (req, res) => {
     sessionId: session.id,
     code: session.code,
     name: session.name,
+    edition: session.edition || 'marseille',
     lang: session.lang,
     status: session.status,
     joinOpen:
@@ -756,6 +762,61 @@ io.on('connection', (socket) => {
       game.replayEvent(session, teamId, p.eventId, p.durationSec);
       armTeamTimer(session, teamId);
       notify(session, { type: 'round_started' }, teamId);
+    },
+  });
+
+  /* Paris: la direction peut synchroniser les commandes de manche sur toutes
+     les tables, tout en laissant chaque table voter et décider séparément. */
+  handle('round:bulk', {
+    scope: 'super',
+    run: (session, p) => {
+      if ((session.edition || 'marseille') !== 'paris') {
+        throw new game.GameError('wrong_edition', 'Les commandes centrales sont réservées au jeu de Paris');
+      }
+      const action = String(p.action || '');
+      const teams = session.teams;
+      let applied = 0;
+      const skipped = [];
+      for (const team of teams) {
+        try {
+          if (action === 'start') {
+            if (team.round || !team.players.length) { skipped.push(team.id); continue; }
+            game.startRound(session, team.id, p.eventId, p.durationSec);
+            armTeamTimer(session, team.id);
+            notify(session, { type: 'round_started' }, team.id);
+          } else if (action === 'pause' && team.round && team.round.status === 'open' && !team.round.pausedAt) {
+            game.pauseRound(session, team.id);
+            clearTeamTimer(session.id, team.id);
+            notify(session, { type: 'round_paused' }, team.id);
+          } else if (action === 'resume' && team.round && team.round.status === 'open' && team.round.pausedAt) {
+            game.resumeRound(session, team.id);
+            armTeamTimer(session, team.id);
+            notify(session, { type: 'round_resumed' }, team.id);
+          } else if (action === 'close' && team.round && team.round.status === 'open') {
+            game.closeRound(session, team.id, 'manual');
+            clearTeamTimer(session.id, team.id);
+            if (team.round && team.round.status === 'arbitration') {
+              notify(session, { type: 'round_tied' }, team.id);
+              armTeamTimer(session, team.id);
+            } else notify(session, { type: 'round_closed' }, team.id);
+          } else if (action === 'finish' && team.round && team.round.status === 'closed') {
+            const done = game.finishRound(session, team.id);
+            clearTeamTimer(session.id, team.id);
+            if (done) notify(session, { type: 'team_done' }, team.id);
+          } else if (action === 'addTime' && team.round && ['open', 'arbitration'].includes(team.round.status)) {
+            game.addTime(session, team.id, p.seconds);
+            armTeamTimer(session, team.id);
+            notify(session, { type: 'time_added', seconds: p.seconds }, team.id);
+          } else {
+            skipped.push(team.id);
+            continue;
+          }
+          applied += 1;
+        } catch (err) {
+          skipped.push(team.id);
+        }
+      }
+      return { applied, skipped: skipped.length };
     },
   });
 

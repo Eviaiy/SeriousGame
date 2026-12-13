@@ -18,6 +18,7 @@
 const crypto = require('crypto');
 const store = require('./store');
 const deck = require('./deck');
+const parisDeck = require('./deck-paris');
 
 const CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const MAX_TEAMS = 12;
@@ -123,16 +124,20 @@ function uniqueCode(taken = usedCodes()) {
   return code;
 }
 
-function createSession({ name, lang, facilitator, teamCount, teamSize } = {}) {
+function createSession({ name, lang, facilitator, teamCount, teamSize, edition } = {}) {
   const taken = usedCodes();
+  const gameEdition = edition === 'paris' ? 'paris' : 'marseille';
   const sessionLang = lang === 'en' ? 'en' : 'fr';
   const session = {
     id: id('sess'),
+    edition: gameEdition,
     code: uniqueCode(taken),
     superKey: token(),
     name:
       cleanText(name, 80) ||
-      (sessionLang === 'en' ? 'E-invoicing' : 'Facturation électronique'),
+      (gameEdition === 'paris'
+        ? sessionLang === 'en' ? 'E-invoicing · Paris' : 'Facturation électronique · Paris'
+        : sessionLang === 'en' ? 'E-invoicing' : 'Facturation électronique'),
     facilitator: cleanText(facilitator, 60),
     lang: sessionLang,
     status: 'lobby',
@@ -144,7 +149,7 @@ function createSession({ name, lang, facilitator, teamCount, teamSize } = {}) {
       teamSize: clamp(toInt(teamSize, DEFAULT_TEAM_SIZE), 2, MAX_PLAYERS_PER_TEAM),
     },
     teams: [],
-    events: deck.cloneDefaultEvents(),
+    events: (gameEdition === 'paris' ? parisDeck : deck).cloneDefaultEvents(),
     log: [],
     archivedRecordId: null,
   };
@@ -1487,6 +1492,7 @@ function teamProgress(session, team) {
 }
 
 function stateFor(session, audience = {}) {
+  const contentDeck = session.edition === 'paris' ? parisDeck : deck;
   const role =
     audience.role === 'super' ? 'super' : audience.role === 'teamAdmin' ? 'teamAdmin' : 'player';
   const teamId = audience.teamId || null;
@@ -1503,6 +1509,7 @@ function stateFor(session, audience = {}) {
     act1Board: role === 'super' ? act1Leaderboard(session) : [],
     session: {
       id: session.id,
+      edition: session.edition || 'marseille',
       code: session.code,
       name: session.name,
       facilitator: session.facilitator,
@@ -1518,8 +1525,8 @@ function stateFor(session, audience = {}) {
       playerCount: session.teams.reduce((sum, t) => sum + t.players.length, 0),
       allTeamsDone: allTeamsDone(session),
     },
-    narrative: deck.NARRATIVE,
-    debrief: deck.DEBRIEF,
+    narrative: contentDeck.NARRATIVE,
+    debrief: contentDeck.DEBRIEF,
     scoresVisible: canSeeScores,
   };
 
@@ -1550,20 +1557,20 @@ function stateFor(session, audience = {}) {
           adjustments: team.adjustments,
           ...totals,
           wins: team.wins,
-          act1Profile: deck.profileFor(deck.ACT1_PROFILES, totals.act1),
-          act2Profile: deck.profileFor(deck.ACT2_PROFILES, totals.act2),
+          act1Profile: contentDeck.profileFor(contentDeck.ACT1_PROFILES, totals.act1),
+          act2Profile: contentDeck.profileFor(contentDeck.ACT2_PROFILES, totals.act2),
           actResults: actResultsFor(session, team),
         };
       }),
       leaderboard: leaderboard(session),
       /* Échelles des deux actes : l'écran des résultats y place chaque table. */
       profileScales: {
-        1: profileLevels(deck.ACT1_PROFILES),
-        2: profileLevels(deck.ACT2_PROFILES),
+        1: profileLevels(contentDeck.ACT1_PROFILES),
+        2: profileLevels(contentDeck.ACT2_PROFILES),
       },
       rankings: eventRankings(session),
       roles: sessionRoles(session),
-      twists: deck.TWISTS,
+      twists: contentDeck.TWISTS,
       log: session.log.slice(-140),
     };
   }
