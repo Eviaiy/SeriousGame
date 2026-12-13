@@ -56,6 +56,7 @@
   /* ------------------------------------------------------------------ état */
 
   let state = null;
+  let shownParisCardId = null;
   /** Rendus dépendants du temps, réexécutés à chaque tic. */
   const tickers = new Set();
 
@@ -556,9 +557,9 @@
             ]),
             h('div', { class: 'row-actions row-main' }, [
               h('button', {
-                class: 'btn btn-sm btn-primary',
                 type: 'button',
                 text: t('admin.launch'),
+                class: `btn btn-sm btn-primary${state.session.edition === 'paris' ? ' hidden' : ''}`,
                 disabled: !idle.length || state.session.status === 'finished',
                 onClick: () => openLaunchModal(event),
               }),
@@ -789,12 +790,156 @@
     renderTeams();
     renderRanks();
     renderDeck();
+    renderParisControl();
     renderBoard();
     renderSettings();
     renderDebrief();
     renderRoles();
     renderLog();
   }
+
+  function renderParisControl() {
+    const panel = $('#paris-control');
+    const isParis = state.session.edition === 'paris';
+    panel.classList.toggle('hidden', !isParis);
+    if (!isParis) return;
+
+    const activeTeams = state.teams.filter((team) => team.headcount > 0);
+    const teamsWithRounds = activeTeams.filter((team) => team.round);
+    const currentRoundTeam =
+      teamsWithRounds.find((team) => team.round.status !== 'closed') || teamsWithRounds[0] || null;
+    const nextEvent = currentRoundTeam
+      ? state.events.find((event) => event.id === currentRoundTeam.round.eventId) || null
+      : state.events.find((event) => activeTeams.some((team) => !team.history.some((entry) => entry.eventId === event.id))) ||
+        (activeTeams.length ? null : state.events[0] || null);
+    const eventId = nextEvent && nextEvent.id;
+    $('#paris-card-heading').textContent = t(teamsWithRounds.length ? 'admin.centralCurrent' : 'admin.centralNext');
+    const card = $('#paris-next-card');
+    if (shownParisCardId !== eventId) {
+      shownParisCardId = eventId;
+      card.classList.remove('paris-card-arrive');
+      if (eventId) {
+        void card.offsetWidth;
+        card.classList.add('paris-card-arrive');
+      }
+    }
+    $('#paris-next-ref').textContent = nextEvent ? L(nextEvent.ref) : '';
+    $('#paris-next-title').textContent = nextEvent ? L(nextEvent.title) : t('admin.centralComplete');
+    $('#paris-next-tag').textContent = nextEvent ? L(nextEvent.tag) : '';
+    const preview = clear($('#paris-card-preview'));
+    if (nextEvent) {
+      if (nextEvent.situation) {
+        preview.appendChild(h('div', {}, [
+          h('div', { class: 'meta-label', text: t('card.situation') }),
+          h('div', { class: 'situation', text: L(nextEvent.situation) }),
+        ]));
+      }
+      if (nextEvent.motif && nextEvent.motif.length) {
+        preview.appendChild(h('div', {}, [
+          h('div', { class: 'meta-label', text: t('card.motif') }),
+          h('ul', { class: 'bullets' }, nextEvent.motif.map((item) => h('li', { text: L(item) }))),
+        ]));
+      }
+      if (nextEvent.impact && nextEvent.impact.length) {
+        preview.appendChild(h('div', {}, [
+          h('div', { class: 'meta-label', text: t('card.impact') }),
+          h('ul', { class: 'bullets' }, nextEvent.impact.map((item) => h('li', { text: L(item) }))),
+        ]));
+      }
+      if (nextEvent.tension) {
+        preview.appendChild(h('div', { class: 'tension', text: L(nextEvent.tension) }));
+      }
+    }
+
+    const allRoundsClosed = activeTeams.length > 0 && activeTeams.every((team) => team.round && team.round.status === 'closed');
+    const hasOpenRound = teamsWithRounds.some((team) => team.round.status === 'open');
+    const hasArbitration = teamsWithRounds.some((team) => team.round.status === 'arbitration');
+    let statusKey = 'admin.centralReady';
+    if (!activeTeams.length) statusKey = 'admin.centralWaitingTables';
+    else if (hasArbitration) statusKey = 'admin.centralTieWait';
+    else if (hasOpenRound) statusKey = 'admin.centralRoundLive';
+    else if (allRoundsClosed) statusKey = 'admin.centralConfirmPrompt';
+    else if (!nextEvent) statusKey = 'admin.centralComplete';
+    $('#paris-next-status').textContent = t(statusKey);
+
+    const canStart = Boolean(nextEvent && activeTeams.length && !teamsWithRounds.length);
+    $('#paris-go').classList.toggle('hidden', !canStart);
+    $('#paris-duration-field').classList.toggle('hidden', !canStart);
+    const canConfirm = allRoundsClosed;
+    const canPause = teamsWithRounds.some((team) => team.round.status === 'open' && !team.round.pausedAt);
+    const canResume = teamsWithRounds.some((team) => team.round.status === 'open' && team.round.pausedAt);
+    const canAddTime = teamsWithRounds.some((team) => team.round.status === 'open');
+    const canClose = teamsWithRounds.some((team) => team.round.status === 'open');
+    const showAction = (action, show) =>
+      $('#paris-control').querySelector(`[data-bulk-action="${action}"]`).classList.toggle('hidden', !show);
+    showAction('pause', canPause);
+    showAction('resume', canResume);
+    showAction('addTime', canAddTime || hasArbitration);
+    showAction('close', canClose);
+    showAction('finish', canConfirm);
+
+    const clockWrap = $('#paris-clock-wrap');
+    const openRounds = teamsWithRounds.map((team) => team.round).filter((round) => round.status === 'open');
+    const arbitrationRounds = teamsWithRounds.map((team) => team.round).filter((round) => round.status === 'arbitration');
+    const runningOpenRounds = openRounds.filter((round) => !round.pausedAt);
+    const timerRound = runningOpenRounds.sort((a, b) => a.endsAt - b.endsAt)[0] || openRounds[0] || arbitrationRounds[0];
+    clockWrap.classList.toggle('hidden', !timerRound);
+    if (timerRound) {
+      const paused = timerRound.status === 'open' && Boolean(timerRound.pausedAt);
+      const deadline = timerRound.status === 'arbitration'
+        ? timerRound.arbitrationEndsAt
+        : paused ? timerRound.endsAt - timerRound.pausedAt : timerRound.endsAt;
+      const updateClock = () => {
+        const remaining = paused
+          ? Math.max(0, timerRound.endsAt - timerRound.pausedAt)
+          : Math.max(0, deadline - now());
+        const clock = $('#paris-clock');
+        clock.textContent = fmtClock(remaining);
+        clock.classList.toggle('warn', remaining > 0 && remaining <= 60_000);
+        clock.classList.toggle('danger', remaining > 0 && remaining <= 15_000);
+        clock.classList.toggle('done', remaining <= 0);
+        $('#paris-phase').textContent = paused
+          ? t('play.paused')
+          : timerRound.status === 'arbitration' ? t('play.tie') : t('admin.live');
+      };
+      updateClock();
+      if (!paused) tickers.add(updateClock);
+    }
+
+    const rows = clear($('#paris-decisions'));
+    state.teams.forEach((team) => {
+      const liveRound = eventId && team.round && team.round.eventId === eventId ? team.round : null;
+      const result = eventId && team.history.find((entry) => entry.eventId === eventId);
+      let detail = team.headcount ? t('admin.idle') : t('admin.waitingPlayers');
+      if (liveRound) {
+        detail = liveRound.status === 'closed'
+          ? `${liveRound.decision || t('play.noDecision')} · A ${liveRound.tally.A} / B ${liveRound.tally.B} / C ${liveRound.tally.C}`
+          : `${liveRound.status === 'arbitration' ? t('play.tie') : liveRound.pausedAt ? t('play.paused') : t('admin.live')} · ${t('team.voted', { n: liveRound.votedCount, total: liveRound.headcount })}`;
+      } else if (result) {
+        detail = `${result.decision || '—'} · A ${result.tally.A} / B ${result.tally.B} / C ${result.tally.C}`;
+      }
+      rows.appendChild(h('div', { class: 'list-item' }, [
+        h('strong', { text: team.name }),
+        h('div', { class: 'spacer' }),
+        h('span', { class: 'small muted', text: detail }),
+      ]));
+    });
+  }
+
+  $('#paris-go').addEventListener('click', async () => {
+    const res = await call('round:bulk', {
+      action: 'start',
+      eventId: shownParisCardId,
+      durationSec: toSeconds($('#paris-duration').value) || state.session.settings.defaultDuration,
+    });
+    if (res) toast(t('admin.centralStarted', { n: res.applied }));
+  });
+  $('#paris-control').addEventListener('click', async (event) => {
+    const action = event.target.closest('[data-bulk-action]')?.dataset.bulkAction;
+    if (!action) return;
+    const res = await call('round:bulk', { action, seconds: 60 });
+    if (res) toast(t('admin.centralApplied', { n: res.applied }));
+  });
 
   startTicker(() => {
     tickers.forEach((fn) => fn());

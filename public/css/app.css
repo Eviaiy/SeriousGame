@@ -1877,6 +1877,31 @@ input::placeholder {
   letter-spacing: 0.01em;
   color: var(--text);
 }
+.paris-central-timer {
+  margin-top: 12px;
+}
+.paris-launch-row {
+  align-items: end;
+}
+.paris-launch-row .field {
+  margin-bottom: 0;
+}
+.paris-launch-row > .btn {
+  min-height: 44px;
+}
+.paris-card-preview {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.paris-card-preview .meta-label {
+  margin-bottom: 5px;
+}
+.paris-central-timer .timer {
+  font-size: 1.4rem;
+}
 .timer.warn {
   color: var(--c-amber);
 }
@@ -3061,6 +3086,27 @@ body:has(.vote-dock:not(.hidden)) .toasts {
   from {
     opacity: 0;
     transform: translateY(6px) scale(0.985);
+  }
+}
+
+@keyframes paris-card-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.paris-card-arrive {
+  animation: paris-card-arrive 380ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paris-card-arrive {
+    animation: none;
   }
 }
 

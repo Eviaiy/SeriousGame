@@ -37,6 +37,13 @@
   codeField(tableCode);
 
   const prefill = (qs('code') || '').toUpperCase().slice(0, 6);
+  const requestedEdition = qs('edition');
+  const selectedEdition = ['paris', 'marseille'].includes(requestedEdition) ? requestedEdition : null;
+  $$('[data-edition-entry]').forEach((button) => {
+    button.addEventListener('click', () => {
+      window.location.href = `/?edition=${encodeURIComponent(button.dataset.editionEntry)}`;
+    });
+  });
   if (prefill) joinCode.value = prefill;
   /* Table scannée sur place : le joueur y sera assis au lieu d'être réparti. */
   const wantedTable = (qs('t') || '').slice(0, 40);
@@ -105,12 +112,6 @@
     const steps = $('.steps');
     if (steps) steps.classList.add('hidden');
   }
-
-  $('#btn-start-game').addEventListener('click', () => {
-    $('#landing-cta').classList.add('hidden');
-    $('#new-game').classList.remove('hidden');
-    setTimeout(() => $('#team-count').focus({ preventScroll: true }), 50);
-  });
 
   /* ------------------------------------------------------- listes mémorisées */
 
@@ -196,6 +197,7 @@
 
   const joinInfo = $('#join-info');
   let lookupTimer = null;
+  let resolvedEdition = selectedEdition;
 
   async function lookupSession() {
     const code = joinCode.value.trim();
@@ -203,6 +205,8 @@
     if (code.length !== 6) return;
     try {
       const res = await api(`/api/sessions/${encodeURIComponent(code)}`);
+      resolvedEdition = res.edition || 'marseille';
+      $('#btn-join-table').classList.toggle('hidden', resolvedEdition === 'paris');
       if (!res.joinOpen) {
         joinInfo.textContent = `${gameTitle(res.name)} — ${t('err.join_closed')}`;
         joinInfo.classList.remove('hidden');
@@ -394,18 +398,24 @@
   function renderActiveGame() {
     if (prefill) return;
     const game = activeGame;
-    const creating = !$('#new-game').classList.contains('hidden');
+    const creating = Boolean(selectedEdition && !game);
     $('#active-game').classList.toggle('hidden', !game);
-    /* Pas de partie : l'appel à l'action, sauf si le formulaire est déjà ouvert. */
-    $('#landing-cta').classList.toggle('hidden', Boolean(game) || creating);
-    if (game) $('#new-game').classList.add('hidden');
+    $('#landing-cta').classList.toggle('hidden', Boolean(selectedEdition) || Boolean(game));
+    $('#new-game').classList.toggle('hidden', !creating);
     $$('.home-action').forEach((btn) => btn.classList.toggle('hidden', !game));
+    $('#btn-join-table').classList.toggle('hidden', !game || (game.edition || 'marseille') === 'paris');
     /* Les actes sont repris dans le bloc de la partie : pas de doublon. */
-    $('.hero .acts').classList.toggle('hidden', Boolean(game));
+    $('.hero .acts').classList.toggle('hidden', Boolean(game) || Boolean(selectedEdition));
     /* Sous les boutons, seul le formulaire compte : pas de carte d'en-tête. */
     $('.doors').classList.toggle('doors-compact', Boolean(game));
     hideCodeFields(Boolean(game));
     if (!game) {
+      if (selectedEdition) {
+        const paris = selectedEdition === 'paris';
+        $('#edition-heading').textContent = t(paris ? 'home.parisTitle' : 'home.marseilleTitle');
+        $('#team-count').value = paris ? '8' : '3';
+        $('#team-size').value = '6';
+      }
       if (openDoor) openOnly(null);
       return;
     }
@@ -429,7 +439,8 @@
   async function loadActiveGame() {
     try {
       const res = await api('/api/sessions');
-      activeGame = (res.sessions || [])[0] || null;
+      activeGame =
+        (res.sessions || []).find((session) => (session.edition || 'marseille') === selectedEdition) || null;
     } catch (err) {
       activeGame = null;
       if (err.code !== 'unauthorized') toast(err.message, 'error');
@@ -454,6 +465,7 @@
         method: 'POST',
         body: {
           lang: window.I18N.getLang(),
+          edition: selectedEdition || 'marseille',
           teamCount: Number($('#team-count').value) || 3,
           teamSize: Number($('#team-size').value) || 6,
         },

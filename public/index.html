@@ -49,15 +49,16 @@
         </div>
         <!-- Appel à l'action de l'accueil : dévoile les accès direction / table -->
         <div id="landing-cta" class="hidden" style="margin-top: 20px">
-          <button class="btn btn-primary btn-lg" id="btn-start-game" type="button" data-i18n="home.startGame">
-            Démarrer une partie
-          </button>
+          <div class="row" style="justify-content:center;flex-wrap:wrap">
+            <button class="btn btn-primary btn-lg" type="button" data-edition-entry="marseille" data-i18n="home.marseilleEntry">Marseille</button>
+            <button class="btn btn-primary btn-lg" type="button" data-edition-entry="paris" data-i18n="home.parisEntry">Paris</button>
+          </div>
         </div>
       </section>
 
       <!-- Aucune partie en cours : on en crée une en deux réglages -->
       <section class="panel home-panel hidden" id="new-game">
-        <div class="label" data-i18n="home.newGame">Nouvelle partie</div>
+        <div class="label" id="edition-heading">Nouvelle partie</div>
         <form id="create-form" autocomplete="off">
           <div class="split tight">
             <label class="field">
