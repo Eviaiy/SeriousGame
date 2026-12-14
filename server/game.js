@@ -146,6 +146,7 @@ function createSession({ name, lang, facilitator, teamCount, teamSize, edition }
     endedAt: null,
     settings: {
       ...DEFAULT_SETTINGS,
+      autoAssignRoles: gameEdition !== 'paris' && DEFAULT_SETTINGS.autoAssignRoles,
       teamSize: clamp(toInt(teamSize, DEFAULT_TEAM_SIZE), 2, MAX_PLAYERS_PER_TEAM),
     },
     teams: [],
@@ -441,32 +442,20 @@ function joinPlayer(session, name, prefs = {}) {
   const lateRoleMode = Boolean(
     team.rolesAssignedAt || team.round || team.history.length || session.status === 'running'
   );
-  let rolesJustAssigned = false;
-  if (lateRoleMode && !team.rolesAssignedAt && team.players.length) {
-    assignRoles(session, team.id);
-    rolesJustAssigned = true;
-  }
-  const lateRoleId = lateRoleMode ? spareRoleFor(team) : null;
   const player = {
     id: id('pl'),
     token: token(),
     name: clean,
-    roleId: lateRoleId,
+    roleId: team.rolesAssignedAt ? spareRoleFor(team) : null,
     sockets: 0,
     joinedAt: Date.now(),
   };
   team.players.push(player);
   addLog(session, 'player_joined', { player: clean, team: team.name });
 
-  // Table complète : on distribue les rôles sans attendre l'animateur.
-  if (
-    session.settings.autoAssignRoles &&
-    !team.rolesAssignedAt &&
-    team.players.length >= session.settings.teamSize
-  ) {
-    assignRoles(session, team.id);
-    rolesJustAssigned = true;
-  }
+  const rolesJustAssigned = !team.rolesAssignedAt &&
+    (lateRoleMode || (session.settings.autoAssignRoles && team.players.length >= session.settings.teamSize));
+  if (rolesJustAssigned) assignRoles(session, team.id);
 
   store.persistSessions();
   return { team, player, rolesJustAssigned };
@@ -667,6 +656,10 @@ function nextEventFor(session, team) {
   return session.events.find((e) => !teamPlayed(team, e.id)) || null;
 }
 
+function nextCentralEvent(session) {
+  return session.events.find((event) => !session.teams.some((team) => teamPlayed(team, event.id))) || null;
+}
+
 function teamDone(session, team) {
   return session.events.length > 0 && session.events.every((e) => teamPlayed(team, e.id));
 }
@@ -783,9 +776,12 @@ function addTime(session, teamId, seconds) {
   return round;
 }
 
-function vote(session, teamId, playerId, choice) {
+function vote(session, teamId, playerId, choice, { eventId, startedAt } = {}) {
   const team = requireTeam(session, teamId);
   const round = requireOpenRound(team);
+  if ((eventId != null && eventId !== round.eventId) || (startedAt != null && startedAt !== round.startedAt)) {
+    throw new GameError('round_closed', 'Le vote est clos');
+  }
   if (round.pausedAt) throw new GameError('round_paused', 'Événement en pause');
   const player = team.players.find((p) => p.id === playerId);
   if (!player) throw new GameError('player_not_found', 'Joueur introuvable');
@@ -1533,6 +1529,7 @@ function stateFor(session, audience = {}) {
   if (role === 'super') {
     return {
       ...base,
+      nextCentralEventId: session.edition === 'paris' ? nextCentralEvent(session)?.id || null : null,
       events: session.events.map((event) => ({
         ...publicEvent(event),
         playedBy: session.teams.filter((t) => teamPlayed(t, event.id)).length,
@@ -1687,6 +1684,7 @@ module.exports = {
   moveEvent,
   getEvent,
   nextEventFor,
+  nextCentralEvent,
   teamDone,
   allTeamsDone,
   startRound,

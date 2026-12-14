@@ -104,12 +104,17 @@ npm run check      # = npm run lint:ui && npm run smoke
    tirés au sort — exactement une **Direction générale** par table. Chaque joueur
    reçoit son objectif et sa phrase de personnage. Les arrivées tardives reçoivent
    un rôle d’appoint (jamais DG).
+   À Paris, la direction distribue les rôles de toutes les tables avec le bouton
+   **Distribuer les rôles**, même si certaines tables sont incomplètes.
 5. **Récit d’ouverture** : la crise est posée sur l’écran de chaque joueur avant
    la première carte.
 6. **Chaque table avance à son rythme** : son animateur lance la carte suivante
    (6 min par défaut, réglable par demi-minutes), peut ajouter du temps, mettre
    en pause, clore le vote plus tôt ou annuler l’événement. La direction de jeu
-   peut aussi lancer une même carte sur plusieurs tables d’un coup.
+   peut aussi lancer une même carte sur plusieurs tables d’un coup. À Paris,
+   **Clore le vote partout** ferme tous les votes en cours. Une fois les égalités
+   départagées, cliquez sur **Valider les décisions**. **Lancer la carte suivante**
+   ouvre ensuite la nouvelle manche sur toutes les tables occupées.
 7. **Vote** : chaque joueur choisit A, B ou C sur son téléphone. Sur téléphone,
    la barre du bas porte l’énoncé, le chrono et les trois réponses : la carte se
    lit en descendant, le vote reste sous le pouce. La console de table montre la

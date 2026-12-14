@@ -1,6 +1,2209 @@
 {
-  "savedAt": 1790697385360,
+  "savedAt": 1797273768429,
   "records": [
+    {
+      "id": "rec_07a5fd8d7eb7cd79",
+      "sessionId": "sess_910d9808bea7795e",
+      "code": "7Y3ZCC",
+      "name": "Facturation électronique · Paris",
+      "facilitator": "",
+      "lang": "fr",
+      "createdAt": 1797273754273,
+      "startedAt": null,
+      "endedAt": 1797273768178,
+      "teamCount": 7,
+      "playerCount": 0,
+      "eventCount": 0,
+      "winner": {
+        "name": "Table 1",
+        "total": 0
+      },
+      "leaderboard": [
+        {
+          "teamId": "team_6f0c02e43ff47e5f",
+          "name": "Table 1",
+          "act1": 0,
+          "act2": 0,
+          "adjust": 0,
+          "total": 0,
+          "wins": 0,
+          "played": 0,
+          "headcount": 0,
+          "act1Profile": {
+            "id": "firefighter",
+            "label": {
+              "fr": "Firefighter",
+              "en": "Firefighter"
+            },
+            "desc": {
+              "fr": "Vous subissez la réforme",
+              "en": "The reform is happening to you"
+            }
+          },
+          "act2Profile": {
+            "id": "survivor",
+            "label": {
+              "fr": "Survivor",
+              "en": "Survivor"
+            },
+            "desc": {
+              "fr": "Gestion court terme · vulnérabilité élevée · risque fiscal latent",
+              "en": "Short-term management · high vulnerability · latent tax risk"
+            }
+          },
+          "rank": 1
+        },
+        {
+          "teamId": "team_20ff8630a4837d40",
+          "name": "Table 2",
+          "act1": 0,
+          "act2": 0,
+          "adjust": 0,
+          "total": 0,
+          "wins": 0,
+          "played": 0,
+          "headcount": 0,
+          "act1Profile": {
+            "id": "firefighter",
+            "label": {
+              "fr": "Firefighter",
+              "en": "Firefighter"
+            },
+            "desc": {
+              "fr": "Vous subissez la réforme",
+              "en": "The reform is happening to you"
+            }
+          },
+          "act2Profile": {
+            "id": "survivor",
+            "label": {
+              "fr": "Survivor",
+              "en": "Survivor"
+            },
+            "desc": {
+              "fr": "Gestion court terme · vulnérabilité élevée · risque fiscal latent",
+              "en": "Short-term management · high vulnerability · latent tax risk"
+            }
+          },
+          "rank": 1
+        },
+        {
+          "teamId": "team_ede16571734d08ae",
+          "name": "Table 3",
+          "act1": 0,
+          "act2": 0,
+          "adjust": 0,
+          "total": 0,
+          "wins": 0,
+          "played": 0,
+          "headcount": 0,
+          "act1Profile": {
+            "id": "firefighter",
+            "label": {
+              "fr": "Firefighter",
+              "en": "Firefighter"
+            },
+            "desc": {
+              "fr": "Vous subissez la réforme",
+              "en": "The reform is happening to you"
+            }
+          },
+          "act2Profile": {
+            "id": "survivor",
+            "label": {
+              "fr": "Survivor",
+              "en": "Survivor"
+            },
+            "desc": {
+              "fr": "Gestion court terme · vulnérabilité élevée · risque fiscal latent",
+              "en": "Short-term management · high vulnerability · latent tax risk"
+            }
+          },
+          "rank": 1
+        },
+        {
+          "teamId": "team_738773c66b928215",
+          "name": "Table 4",
+          "act1": 0,
+          "act2": 0,
+          "adjust": 0,
+          "total": 0,
+          "wins": 0,
+          "played": 0,
+          "headcount": 0,
+          "act1Profile": {
+            "id": "firefighter",
+            "label": {
+              "fr": "Firefighter",
+              "en": "Firefighter"
+            },
+            "desc": {
+              "fr": "Vous subissez la réforme",
+              "en": "The reform is happening to you"
+            }
+          },
+          "act2Profile": {
+            "id": "survivor",
+            "label": {
+              "fr": "Survivor",
+              "en": "Survivor"
+            },
+            "desc": {
+              "fr": "Gestion court terme · vulnérabilité élevée · risque fiscal latent",
+              "en": "Short-term management · high vulnerability · latent tax risk"
+            }
+          },
+          "rank": 1
+        },
+        {
+          "teamId": "team_ff340263d697e1f6",
+          "name": "Table 5",
+          "act1": 0,
+          "act2": 0,
+          "adjust": 0,
+          "total": 0,
+          "wins": 0,
+          "played": 0,
+          "headcount": 0,
+          "act1Profile": {
+            "id": "firefighter",
+            "label": {
+              "fr": "Firefighter",
+              "en": "Firefighter"
+            },
+            "desc": {
+              "fr": "Vous subissez la réforme",
+              "en": "The reform is happening to you"
+            }
+          },
+          "act2Profile": {
+            "id": "survivor",
+            "label": {
+              "fr": "Survivor",
+              "en": "Survivor"
+            },
+            "desc": {
+              "fr": "Gestion court terme · vulnérabilité élevée · risque fiscal latent",
+              "en": "Short-term management · high vulnerability · latent tax risk"
+            }
+          },
+          "rank": 1
+        },
+        {
+          "teamId": "team_7567e61326b2a2f4",
+          "name": "Table 6",
+          "act1": 0,
+          "act2": 0,
+          "adjust": 0,
+          "total": 0,
+          "wins": 0,
+          "played": 0,
+          "headcount": 0,
+          "act1Profile": {
+            "id": "firefighter",
+            "label": {
+              "fr": "Firefighter",
+              "en": "Firefighter"
+            },
+            "desc": {
+              "fr": "Vous subissez la réforme",
+              "en": "The reform is happening to you"
+            }
+          },
+          "act2Profile": {
+            "id": "survivor",
+            "label": {
+              "fr": "Survivor",
+              "en": "Survivor"
+            },
+            "desc": {
+              "fr": "Gestion court terme · vulnérabilité élevée · risque fiscal latent",
+              "en": "Short-term management · high vulnerability · latent tax risk"
+            }
+          },
+          "rank": 1
+        },
+        {
+          "teamId": "team_0a74b1433c69e4ad",
+          "name": "Table 7",
+          "act1": 0,
+          "act2": 0,
+          "adjust": 0,
+          "total": 0,
+          "wins": 0,
+          "played": 0,
+          "headcount": 0,
+          "act1Profile": {
+            "id": "firefighter",
+            "label": {
+              "fr": "Firefighter",
+              "en": "Firefighter"
+            },
+            "desc": {
+              "fr": "Vous subissez la réforme",
+              "en": "The reform is happening to you"
+            }
+          },
+          "act2Profile": {
+            "id": "survivor",
+            "label": {
+              "fr": "Survivor",
+              "en": "Survivor"
+            },
+            "desc": {
+              "fr": "Gestion court terme · vulnérabilité élevée · risque fiscal latent",
+              "en": "Short-term management · high vulnerability · latent tax risk"
+            }
+          },
+          "rank": 1
+        }
+      ],
+      "teams": [
+        {
+          "name": "Table 1",
+          "headcount": 0,
+          "roster": []
+        },
+        {
+          "name": "Table 2",
+          "headcount": 0,
+          "roster": []
+        },
+        {
+          "name": "Table 3",
+          "headcount": 0,
+          "roster": []
+        },
+        {
+          "name": "Table 4",
+          "headcount": 0,
+          "roster": []
+        },
+        {
+          "name": "Table 5",
+          "headcount": 0,
+          "roster": []
+        },
+        {
+          "name": "Table 6",
+          "headcount": 0,
+          "roster": []
+        },
+        {
+          "name": "Table 7",
+          "headcount": 0,
+          "roster": []
+        }
+      ],
+      "events": [],
+      "adjustments": [],
+      "log": [
+        {
+          "id": "log_10655cc1f209d6d2",
+          "ts": 1797273754273,
+          "type": "session_created",
+          "params": {
+            "name": "Facturation électronique · Paris",
+            "teams": 7
+          }
+        },
+        {
+          "id": "log_92cf6a90f7ca23b9",
+          "ts": 1797273768178,
+          "type": "session_ended",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "rec_ae6b3b06f3708e4c",
+      "sessionId": "sess_b443d31a83965fed",
+      "code": "HVTCBX",
+      "name": "Facturation électronique · Paris",
+      "facilitator": "",
+      "lang": "fr",
+      "createdAt": 1797273743191,
+      "startedAt": null,
+      "endedAt": 1797273749595,
+      "teamCount": 2,
+      "playerCount": 0,
+      "eventCount": 0,
+      "winner": {
+        "name": "Table 1",
+        "total": 0
+      },
+      "leaderboard": [
+        {
+          "teamId": "team_4f880418ee666d0e",
+          "name": "Table 1",
+          "act1": 0,
+          "act2": 0,
+          "adjust": 0,
+          "total": 0,
+          "wins": 0,
+          "played": 0,
+          "headcount": 0,
+          "act1Profile": {
+            "id": "firefighter",
+            "label": {
+              "fr": "Firefighter",
+              "en": "Firefighter"
+            },
+            "desc": {
+              "fr": "Vous subissez la réforme",
+              "en": "The reform is happening to you"
+            }
+          },
+          "act2Profile": {
+            "id": "survivor",
+            "label": {
+              "fr": "Survivor",
+              "en": "Survivor"
+            },
+            "desc": {
+              "fr": "Gestion court terme · vulnérabilité élevée · risque fiscal latent",
+              "en": "Short-term management · high vulnerability · latent tax risk"
+            }
+          },
+          "rank": 1
+        },
+        {
+          "teamId": "team_36dcbb14d3ef7953",
+          "name": "Table 2",
+          "act1": 0,
+          "act2": 0,
+          "adjust": 0,
+          "total": 0,
+          "wins": 0,
+          "played": 0,
+          "headcount": 0,
+          "act1Profile": {
+            "id": "firefighter",
+            "label": {
+              "fr": "Firefighter",
+              "en": "Firefighter"
+            },
+            "desc": {
+              "fr": "Vous subissez la réforme",
+              "en": "The reform is happening to you"
+            }
+          },
+          "act2Profile": {
+            "id": "survivor",
+            "label": {
+              "fr": "Survivor",
+              "en": "Survivor"
+            },
+            "desc": {
+              "fr": "Gestion court terme · vulnérabilité élevée · risque fiscal latent",
+              "en": "Short-term management · high vulnerability · latent tax risk"
+            }
+          },
+          "rank": 1
+        }
+      ],
+      "teams": [
+        {
+          "name": "Table 1",
+          "headcount": 0,
+          "roster": []
+        },
+        {
+          "name": "Table 2",
+          "headcount": 0,
+          "roster": []
+        }
+      ],
+      "events": [],
+      "adjustments": [],
+      "log": [
+        {
+          "id": "log_7c02032c445501a1",
+          "ts": 1797273743191,
+          "type": "session_created",
+          "params": {
+            "name": "Facturation électronique · Paris",
+            "teams": 2
+          }
+        },
+        {
+          "id": "log_e838d033caa4b77a",
+          "ts": 1797273749595,
+          "type": "session_ended",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "rec_a5abf5e1bf5ea69c",
+      "sessionId": "sess_33a01a53cb7cb287",
+      "code": "BRM2U4",
+      "name": "Facturation électronique · Paris",
+      "facilitator": "",
+      "lang": "fr",
+      "createdAt": 1797272969877,
+      "startedAt": 1797273352896,
+      "endedAt": 1797273735718,
+      "teamCount": 2,
+      "playerCount": 1,
+      "eventCount": 8,
+      "winner": {
+        "name": "Table 2",
+        "total": 10
+      },
+      "leaderboard": [
+        {
+          "teamId": "team_89d13bee90bc820b",
+          "name": "Table 2",
+          "act1": 6,
+          "act2": 4,
+          "adjust": 0,
+          "total": 10,
+          "wins": 8,
+          "played": 8,
+          "headcount": 1,
+          "act1Profile": {
+            "id": "conforme-fragile",
+            "label": {
+              "fr": "Conforme fragile",
+              "en": "Fragile compliance"
+            },
+            "desc": {
+              "fr": "Conforme, mais dépendant des corrections",
+              "en": "Compliant, but dependent on fixes"
+            }
+          },
+          "act2Profile": {
+            "id": "survivor",
+            "label": {
+              "fr": "Survivor",
+              "en": "Survivor"
+            },
+            "desc": {
+              "fr": "Gestion court terme · vulnérabilité élevée · risque fiscal latent",
+              "en": "Short-term management · high vulnerability · latent tax risk"
+            }
+          },
+          "rank": 1
+        },
+        {
+          "teamId": "team_5acb6c29e7be56d1",
+          "name": "Table 1",
+          "act1": 0,
+          "act2": 0,
+          "adjust": 0,
+          "total": 0,
+          "wins": 0,
+          "played": 0,
+          "headcount": 0,
+          "act1Profile": {
+            "id": "firefighter",
+            "label": {
+              "fr": "Firefighter",
+              "en": "Firefighter"
+            },
+            "desc": {
+              "fr": "Vous subissez la réforme",
+              "en": "The reform is happening to you"
+            }
+          },
+          "act2Profile": {
+            "id": "survivor",
+            "label": {
+              "fr": "Survivor",
+              "en": "Survivor"
+            },
+            "desc": {
+              "fr": "Gestion court terme · vulnérabilité élevée · risque fiscal latent",
+              "en": "Short-term management · high vulnerability · latent tax risk"
+            }
+          },
+          "rank": 2
+        }
+      ],
+      "teams": [
+        {
+          "name": "Table 1",
+          "headcount": 0,
+          "roster": []
+        },
+        {
+          "name": "Table 2",
+          "headcount": 1,
+          "roster": [
+            {
+              "name": "Tulika",
+              "role": {
+                "fr": "Direction générale / Communication",
+                "en": "CEO / Communications"
+              }
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "eventId": "act1-card1",
+          "title": {
+            "fr": "Factures rejetées",
+            "en": "Rejected invoices"
+          },
+          "ref": {
+            "fr": "Carte 1",
+            "en": "Card 1"
+          },
+          "act": 1,
+          "winners": [
+            "Table 2"
+          ],
+          "results": [
+            {
+              "team": "Table 2",
+              "rank": 1,
+              "choice": "B",
+              "decidedBy": "majority",
+              "tally": {
+                "A": 0,
+                "B": 1,
+                "C": 0
+              },
+              "total": 2,
+              "points": 2,
+              "seconds": 4.8
+            }
+          ]
+        },
+        {
+          "eventId": "act1-card2",
+          "title": {
+            "fr": "DGFIP — incohérences",
+            "en": "Tax authority — inconsistencies"
+          },
+          "ref": {
+            "fr": "Carte 2",
+            "en": "Card 2"
+          },
+          "act": 1,
+          "winners": [
+            "Table 2"
+          ],
+          "results": [
+            {
+              "team": "Table 2",
+              "rank": 1,
+              "choice": "A",
+              "decidedBy": "majority",
+              "tally": {
+                "A": 1,
+                "B": 0,
+                "C": 0
+              },
+              "total": 0,
+              "points": 0,
+              "seconds": 4.9
+            }
+          ]
+        },
+        {
+          "eventId": "act1-card3",
+          "title": {
+            "fr": "Alerte sur les contrôles",
+            "en": "Controls alert"
+          },
+          "ref": {
+            "fr": "Carte 3",
+            "en": "Card 3"
+          },
+          "act": 1,
+          "winners": [
+            "Table 2"
+          ],
+          "results": [
+            {
+              "team": "Table 2",
+              "rank": 1,
+              "choice": "C",
+              "decidedBy": "majority",
+              "tally": {
+                "A": 0,
+                "B": 0,
+                "C": 1
+              },
+              "total": 4,
+              "points": 4,
+              "seconds": 4
+            }
+          ]
+        },
+        {
+          "eventId": "act1-card4",
+          "title": {
+            "fr": "Article de presse",
+            "en": "Press article"
+          },
+          "ref": {
+            "fr": "Carte 4",
+            "en": "Card 4"
+          },
+          "act": 1,
+          "winners": [
+            "Table 2"
+          ],
+          "results": [
+            {
+              "team": "Table 2",
+              "rank": 1,
+              "choice": "A",
+              "decidedBy": "majority",
+              "tally": {
+                "A": 1,
+                "B": 0,
+                "C": 0
+              },
+              "total": 0,
+              "points": 0,
+              "seconds": 5.1
+            }
+          ]
+        },
+        {
+          "eventId": "act2-step1",
+          "title": {
+            "fr": "Stabiliser ou investir ?",
+            "en": "Stabilise or invest?"
+          },
+          "ref": {
+            "fr": "Étape 1/4",
+            "en": "Step 1/4"
+          },
+          "act": 2,
+          "winners": [
+            "Table 2"
+          ],
+          "results": [
+            {
+              "team": "Table 2",
+              "rank": 1,
+              "choice": "A",
+              "decidedBy": "majority",
+              "tally": {
+                "A": 1,
+                "B": 0,
+                "C": 0
+              },
+              "total": 0,
+              "points": 0,
+              "seconds": 9.5
+            }
+          ]
+        },
+        {
+          "eventId": "act2-step2",
+          "title": {
+            "fr": "Maîtrise ou réaction ?",
+            "en": "Control or reaction?"
+          },
+          "ref": {
+            "fr": "Étape 2/4",
+            "en": "Step 2/4"
+          },
+          "act": 2,
+          "winners": [
+            "Table 2"
+          ],
+          "results": [
+            {
+              "team": "Table 2",
+              "rank": 1,
+              "choice": "A",
+              "decidedBy": "majority",
+              "tally": {
+                "A": 1,
+                "B": 0,
+                "C": 0
+              },
+              "total": 0,
+              "points": 0,
+              "seconds": 3.3
+            }
+          ]
+        },
+        {
+          "eventId": "act2-step3",
+          "title": {
+            "fr": "Qui pilote ?",
+            "en": "Who is in charge?"
+          },
+          "ref": {
+            "fr": "Étape 3/4",
+            "en": "Step 3/4"
+          },
+          "act": 2,
+          "winners": [
+            "Table 2"
+          ],
+          "results": [
+            {
+              "team": "Table 2",
+              "rank": 1,
+              "choice": "C",
+              "decidedBy": "majority",
+              "tally": {
+                "A": 0,
+                "B": 0,
+                "C": 1
+              },
+              "total": 4,
+              "points": 4,
+              "seconds": 1.5
+            }
+          ]
+        },
+        {
+          "eventId": "act2-step4",
+          "title": {
+            "fr": "Quelle est la stratégie à long terme ?",
+            "en": "What is the long-term strategy?"
+          },
+          "ref": {
+            "fr": "Étape 4/4",
+            "en": "Step 4/4"
+          },
+          "act": 2,
+          "winners": [
+            "Table 2"
+          ],
+          "results": [
+            {
+              "team": "Table 2",
+              "rank": 1,
+              "choice": "A",
+              "decidedBy": "majority",
+              "tally": {
+                "A": 1,
+                "B": 0,
+                "C": 0
+              },
+              "total": 0,
+              "points": 0,
+              "seconds": 1.6
+            }
+          ]
+        }
+      ],
+      "adjustments": [],
+      "log": [
+        {
+          "id": "log_a9901e630f1f5df8",
+          "ts": 1797272969877,
+          "type": "session_created",
+          "params": {
+            "name": "Facturation électronique · Paris",
+            "teams": 2
+          }
+        },
+        {
+          "id": "log_5b4d7a12dd786ba3",
+          "ts": 1797272980934,
+          "type": "player_joined",
+          "params": {
+            "player": "Tulika",
+            "team": "Table 2"
+          }
+        },
+        {
+          "id": "log_c12f3866d6c128ab",
+          "ts": 1797273340505,
+          "type": "roles_assigned",
+          "params": {
+            "team": "Table 2",
+            "players": 1
+          }
+        },
+        {
+          "id": "log_be703cc4f583ce98",
+          "ts": 1797273352896,
+          "type": "round_started",
+          "params": {
+            "team": "Table 2",
+            "event": "Factures rejetées",
+            "eventEn": "Rejected invoices",
+            "seconds": 180
+          }
+        },
+        {
+          "id": "log_5e32cf16b38517a4",
+          "ts": 1797273357709,
+          "type": "round_decided",
+          "params": {
+            "team": "Table 2",
+            "event": "Factures rejetées",
+            "eventEn": "Rejected invoices",
+            "choice": "B",
+            "by": "majority"
+          }
+        },
+        {
+          "id": "log_71eac4bc187bff66",
+          "ts": 1797273372974,
+          "type": "round_started",
+          "params": {
+            "team": "Table 2",
+            "event": "DGFIP — incohérences",
+            "eventEn": "Tax authority — inconsistencies",
+            "seconds": 180
+          }
+        },
+        {
+          "id": "log_9cc730078dd0847d",
+          "ts": 1797273377841,
+          "type": "round_decided",
+          "params": {
+            "team": "Table 2",
+            "event": "DGFIP — incohérences",
+            "eventEn": "Tax authority — inconsistencies",
+            "choice": "A",
+            "by": "majority"
+          }
+        },
+        {
+          "id": "log_ce751b5e38d5294f",
+          "ts": 1797273505570,
+          "type": "round_started",
+          "params": {
+            "team": "Table 2",
+            "event": "Alerte sur les contrôles",
+            "eventEn": "Controls alert",
+            "seconds": 180
+          }
+        },
+        {
+          "id": "log_d928b7afc512ff51",
+          "ts": 1797273509558,
+          "type": "round_decided",
+          "params": {
+            "team": "Table 2",
+            "event": "Alerte sur les contrôles",
+            "eventEn": "Controls alert",
+            "choice": "C",
+            "by": "majority"
+          }
+        },
+        {
+          "id": "log_bde5e625effeeaad",
+          "ts": 1797273560598,
+          "type": "round_started",
+          "params": {
+            "team": "Table 2",
+            "event": "Article de presse",
+            "eventEn": "Press article",
+            "seconds": 180
+          }
+        },
+        {
+          "id": "log_29ab88fae3494843",
+          "ts": 1797273565670,
+          "type": "round_decided",
+          "params": {
+            "team": "Table 2",
+            "event": "Article de presse",
+            "eventEn": "Press article",
+            "choice": "A",
+            "by": "majority"
+          }
+        },
+        {
+          "id": "log_290136a5ee7d51d9",
+          "ts": 1797273577240,
+          "type": "round_started",
+          "params": {
+            "team": "Table 2",
+            "event": "Stabiliser ou investir ?",
+            "eventEn": "Stabilise or invest?",
+            "seconds": 240
+          }
+        },
+        {
+          "id": "log_a5d4193584119afa",
+          "ts": 1797273586719,
+          "type": "round_decided",
+          "params": {
+            "team": "Table 2",
+            "event": "Stabiliser ou investir ?",
+            "eventEn": "Stabilise or invest?",
+            "choice": "A",
+            "by": "majority"
+          }
+        },
+        {
+          "id": "log_d7d457de75032722",
+          "ts": 1797273592088,
+          "type": "round_started",
+          "params": {
+            "team": "Table 2",
+            "event": "Maîtrise ou réaction ?",
+            "eventEn": "Control or reaction?",
+            "seconds": 240
+          }
+        },
+        {
+          "id": "log_e5cf624d7a8f1e2e",
+          "ts": 1797273595416,
+          "type": "round_decided",
+          "params": {
+            "team": "Table 2",
+            "event": "Maîtrise ou réaction ?",
+            "eventEn": "Control or reaction?",
+            "choice": "A",
+            "by": "majority"
+          }
+        },
+        {
+          "id": "log_6b6854f191cfc20b",
+          "ts": 1797273598183,
+          "type": "round_started",
+          "params": {
+            "team": "Table 2",
+            "event": "Qui pilote ?",
+            "eventEn": "Who is in charge?",
+            "seconds": 240
+          }
+        },
+        {
+          "id": "log_d3bec4c9e5634922",
+          "ts": 1797273599719,
+          "type": "round_decided",
+          "params": {
+            "team": "Table 2",
+            "event": "Qui pilote ?",
+            "eventEn": "Who is in charge?",
+            "choice": "C",
+            "by": "majority"
+          }
+        },
+        {
+          "id": "log_28be329e19aafc01",
+          "ts": 1797273604130,
+          "type": "round_started",
+          "params": {
+            "team": "Table 2",
+            "event": "Quelle est la stratégie à long terme ?",
+            "eventEn": "What is the long-term strategy?",
+            "seconds": 240
+          }
+        },
+        {
+          "id": "log_2109db0873ed1264",
+          "ts": 1797273605740,
+          "type": "round_decided",
+          "params": {
+            "team": "Table 2",
+            "event": "Quelle est la stratégie à long terme ?",
+            "eventEn": "What is the long-term strategy?",
+            "choice": "A",
+            "by": "majority"
+          }
+        },
+        {
+          "id": "log_ce714df5d8f073b9",
+          "ts": 1797273735718,
+          "type": "session_ended",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "rec_adc8aa9341ea33eb",
+      "sessionId": "sess_3c6fc4156c9dfb32",
+      "code": "ZAYTU9",
+      "name": "Facturation électronique · Paris",
+      "facilitator": "",
+      "lang": "fr",
+      "createdAt": 1797272834391,
+      "startedAt": null,
+      "endedAt": 1797272965546,
+      "teamCount": 2,
+      "playerCount": 2,
+      "eventCount": 0,
+      "winner": {
+        "name": "Table 1",
+        "total": 0
+      },
+      "leaderboard": [
+        {
+          "teamId": "team_9a7f1c4ac35444a3",
+          "name": "Table 1",
+          "act1": 0,
+          "act2": 0,
+          "adjust": 0,
+          "total": 0,
+          "wins": 0,
+          "played": 0,
+          "headcount": 1,
+          "act1Profile": {
+            "id": "firefighter",
+            "label": {
+              "fr": "Firefighter",
+              "en": "Firefighter"
+            },
+            "desc": {
+              "fr": "Vous subissez la réforme",
+              "en": "The reform is happening to you"
+            }
+          },
+          "act2Profile": {
+            "id": "survivor",
+            "label": {
+              "fr": "Survivor",
+              "en": "Survivor"
+            },
+            "desc": {
+              "fr": "Gestion court terme · vulnérabilité élevée · risque fiscal latent",
+              "en": "Short-term management · high vulnerability · latent tax risk"
+            }
+          },
+          "rank": 1
+        },
+        {
+          "teamId": "team_8725bece2da1d8c1",
+          "name": "Table 2",
+          "act1": 0,
+          "act2": 0,
+          "adjust": 0,
+          "total": 0,
+          "wins": 0,
+          "played": 0,
+          "headcount": 1,
+          "act1Profile": {
+            "id": "firefighter",
+            "label": {
+              "fr": "Firefighter",
+              "en": "Firefighter"
+            },
+            "desc": {
+              "fr": "Vous subissez la réforme",
+              "en": "The reform is happening to you"
+            }
+          },
+          "act2Profile": {
+            "id": "survivor",
+            "label": {
+              "fr": "Survivor",
+              "en": "Survivor"
+            },
+            "desc": {
+              "fr": "Gestion court terme · vulnérabilité élevée · risque fiscal latent",
+              "en": "Short-term management · high vulnerability · latent tax risk"
+            }
+          },
+          "rank": 1
+        }
+      ],
+      "teams": [
+        {
+          "name": "Table 1",
+          "headcount": 1,
+          "roster": [
+            {
+              "name": "Tulika",
+              "role": {
+                "fr": "Direction générale / Communication",
+                "en": "CEO / Communications"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Table 2",
+          "headcount": 1,
+          "roster": [
+            {
+              "name": "Jill",
+              "role": {
+                "fr": "Direction générale / Communication",
+                "en": "CEO / Communications"
+              }
+            }
+          ]
+        }
+      ],
+      "events": [],
+      "adjustments": [],
+      "log": [
+        {
+          "id": "log_fbc410fbb86b623c",
+          "ts": 1797272834392,
+          "type": "session_created",
+          "params": {
+            "name": "Facturation électronique · Paris",
+            "teams": 2
+          }
+        },
+        {
+          "id": "log_47ce54b0e837f64e",
+          "ts": 1797272877022,
+          "type": "player_joined",
+          "params": {
+            "player": "Tulika",
+            "team": "Table 1"
+          }
+        },
+        {
+          "id": "log_55a87a2a53bc2303",
+          "ts": 1797272893769,
+          "type": "player_joined",
+          "params": {
+            "player": "Jill",
+            "team": "Table 2"
+          }
+        },
+        {
+          "id": "log_63a854bed6b1ffff",
+          "ts": 1797272922413,
+          "type": "roles_assigned",
+          "params": {
+            "team": "Table 1",
+            "players": 1
+          }
+        },
+        {
+          "id": "log_6a9a5162813bf4d3",
+          "ts": 1797272922413,
+          "type": "roles_assigned",
+          "params": {
+            "team": "Table 2",
+            "players": 1
+          }
+        },
+        {
+          "id": "log_44b0054609fabd8b",
+          "ts": 1797272965546,
+          "type": "session_ended",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "rec_41763e0589734621",
+      "sessionId": "sess_702928a729662df8",
+      "code": "ADVE9B",
+      "name": "Facturation électronique · Paris",
+      "facilitator": "",
+      "lang": "fr",
+      "createdAt": 1797272523932,
+      "startedAt": null,
+      "endedAt": 1797272618639,
+      "teamCount": 1,
+      "playerCount": 0,
+      "eventCount": 0,
+      "winner": {
+        "name": "Table 1",
+        "total": 0
+      },
+      "leaderboard": [
+        {
+          "teamId": "team_da365d99c59a2dc2",
+          "name": "Table 1",
+          "act1": 0,
+          "act2": 0,
+          "adjust": 0,
+          "total": 0,
+          "wins": 0,
+          "played": 0,
+          "headcount": 0,
+          "act1Profile": {
+            "id": "firefighter",
+            "label": {
+              "fr": "Firefighter",
+              "en": "Firefighter"
+            },
+            "desc": {
+              "fr": "Vous subissez la réforme",
+              "en": "The reform is happening to you"
+            }
+          },
+          "act2Profile": {
+            "id": "survivor",
+            "label": {
+              "fr": "Survivor",
+              "en": "Survivor"
+            },
+            "desc": {
+              "fr": "Gestion court terme · vulnérabilité élevée · risque fiscal latent",
+              "en": "Short-term management · high vulnerability · latent tax risk"
+            }
+          },
+          "rank": 1
+        }
+      ],
+      "teams": [
+        {
+          "name": "Table 1",
+          "headcount": 0,
+          "roster": []
+        }
+      ],
+      "events": [],
+      "adjustments": [],
+      "log": [
+        {
+          "id": "log_0c82ba606a840156",
+          "ts": 1797272523932,
+          "type": "session_created",
+          "params": {
+            "name": "Facturation électronique · Paris",
+            "teams": 1
+          }
+        },
+        {
+          "id": "log_a1aaec15f6e9dd1d",
+          "ts": 1797272618640,
+          "type": "session_ended",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "rec_30f6ccd0a3e5f563",
+      "sessionId": "sess_dca9a40304628082",
+      "code": "VYQCU9",
+      "name": "Facturation électronique · Paris",
+      "facilitator": "",
+      "lang": "fr",
+      "createdAt": 1797272502928,
+      "startedAt": null,
+      "endedAt": 1797272517446,
+      "teamCount": 1,
+      "playerCount": 0,
+      "eventCount": 0,
+      "winner": {
+        "name": "Table 1",
+        "total": 0
+      },
+      "leaderboard": [
+        {
+          "teamId": "team_12b31128f784bbdb",
+          "name": "Table 1",
+          "act1": 0,
+          "act2": 0,
+          "adjust": 0,
+          "total": 0,
+          "wins": 0,
+          "played": 0,
+          "headcount": 0,
+          "act1Profile": {
+            "id": "firefighter",
+            "label": {
+              "fr": "Firefighter",
+              "en": "Firefighter"
+            },
+            "desc": {
+              "fr": "Vous subissez la réforme",
+              "en": "The reform is happening to you"
+            }
+          },
+          "act2Profile": {
+            "id": "survivor",
+            "label": {
+              "fr": "Survivor",
+              "en": "Survivor"
+            },
+            "desc": {
+              "fr": "Gestion court terme · vulnérabilité élevée · risque fiscal latent",
+              "en": "Short-term management · high vulnerability · latent tax risk"
+            }
+          },
+          "rank": 1
+        }
+      ],
+      "teams": [
+        {
+          "name": "Table 1",
+          "headcount": 0,
+          "roster": []
+        }
+      ],
+      "events": [],
+      "adjustments": [],
+      "log": [
+        {
+          "id": "log_3b0c4579b9946926",
+          "ts": 1797272502928,
+          "type": "session_created",
+          "params": {
+            "name": "Facturation électronique · Paris",
+            "teams": 1
+          }
+        },
+        {
+          "id": "log_6f341e688f5ae0d7",
+          "ts": 1797272517447,
+          "type": "session_ended",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "rec_3294f1d5b193445d",
+      "sessionId": "sess_68dd316d3867ef80",
+      "code": "NL23X6",
+      "name": "E-invoicing · Paris",
+      "facilitator": "",
+      "lang": "en",
+      "createdAt": 1796984101637,
+      "startedAt": 1796984138768,
+      "endedAt": 1797179953445,
+      "teamCount": 2,
+      "playerCount": 4,
+      "eventCount": 5,
+      "winner": {
+        "name": "Table 1",
+        "total": 0
+      },
+      "leaderboard": [
+        {
+          "teamId": "team_9b9a3d044be257c5",
+          "name": "Table 1",
+          "act1": 0,
+          "act2": 0,
+          "adjust": 0,
+          "total": 0,
+          "wins": 5,
+          "played": 5,
+          "headcount": 2,
+          "act1Profile": {
+            "id": "firefighter",
+            "label": {
+              "fr": "Firefighter",
+              "en": "Firefighter"
+            },
+            "desc": {
+              "fr": "Vous subissez la réforme",
+              "en": "The reform is happening to you"
+            }
+          },
+          "act2Profile": {
+            "id": "survivor",
+            "label": {
+              "fr": "Survivor",
+              "en": "Survivor"
+            },
+            "desc": {
+              "fr": "Gestion court terme · vulnérabilité élevée · risque fiscal latent",
+              "en": "Short-term management · high vulnerability · latent tax risk"
+            }
+          },
+          "rank": 1
+        },
+        {
+          "teamId": "team_90ba6866ea211669",
+          "name": "Table 2",
+          "act1": 0,
+          "act2": 0,
+          "adjust": 0,
+          "total": 0,
+          "wins": 5,
+          "played": 5,
+          "headcount": 2,
+          "act1Profile": {
+            "id": "firefighter",
+            "label": {
+              "fr": "Firefighter",
+              "en": "Firefighter"
+            },
+            "desc": {
+              "fr": "Vous subissez la réforme",
+              "en": "The reform is happening to you"
+            }
+          },
+          "act2Profile": {
+            "id": "survivor",
+            "label": {
+              "fr": "Survivor",
+              "en": "Survivor"
+            },
+            "desc": {
+              "fr": "Gestion court terme · vulnérabilité élevée · risque fiscal latent",
+              "en": "Short-term management · high vulnerability · latent tax risk"
+            }
+          },
+          "rank": 1
+        }
+      ],
+      "teams": [
+        {
+          "name": "Table 1",
+          "headcount": 2,
+          "roster": [
+            {
+              "name": "Player One",
+              "role": {
+                "fr": "Direction juridique",
+                "en": "Legal"
+              }
+            },
+            {
+              "name": "Player Three",
+              "role": {
+                "fr": "Direction générale / Communication",
+                "en": "CEO / Communications"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Table 2",
+          "headcount": 2,
+          "roster": [
+            {
+              "name": "Player Two",
+              "role": {
+                "fr": "DSI / Chef de projet e-invoicing",
+                "en": "CIO / E-invoicing project lead"
+              }
+            },
+            {
+              "name": "Player Four",
+              "role": {
+                "fr": "Direction générale / Communication",
+                "en": "CEO / Communications"
+              }
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "eventId": "act1-card1",
+          "title": {
+            "fr": "Factures rejetées",
+            "en": "Rejected invoices"
+          },
+          "ref": {
+            "fr": "Carte 1",
+            "en": "Card 1"
+          },
+          "act": 1,
+          "winners": [
+            "Table 1",
+            "Table 2"
+          ],
+          "results": [
+            {
+              "team": "Table 1",
+              "rank": 1,
+              "choice": null,
+              "decidedBy": "none",
+              "tally": {
+                "A": 0,
+                "B": 0,
+                "C": 0
+              },
+              "total": 0,
+              "points": 0,
+              "seconds": 17.7
+            },
+            {
+              "team": "Table 2",
+              "rank": 1,
+              "choice": null,
+              "decidedBy": "none",
+              "tally": {
+                "A": 0,
+                "B": 0,
+                "C": 0
+              },
+              "total": 0,
+              "points": 0,
+              "seconds": 17.7
+            }
+          ]
+        },
+        {
+          "eventId": "act1-card2",
+          "title": {
+            "fr": "DGFIP — incohérences",
+            "en": "Tax authority — inconsistencies"
+          },
+          "ref": {
+            "fr": "Carte 2",
+            "en": "Card 2"
+          },
+          "act": 1,
+          "winners": [
+            "Table 1",
+            "Table 2"
+          ],
+          "results": [
+            {
+              "team": "Table 1",
+              "rank": 1,
+              "choice": null,
+              "decidedBy": "none",
+              "tally": {
+                "A": 0,
+                "B": 0,
+                "C": 0
+              },
+              "total": 0,
+              "points": 0,
+              "seconds": 323.9
+            },
+            {
+              "team": "Table 2",
+              "rank": 1,
+              "choice": null,
+              "decidedBy": "none",
+              "tally": {
+                "A": 0,
+                "B": 0,
+                "C": 0
+              },
+              "total": 0,
+              "points": 0,
+              "seconds": 323.9
+            }
+          ]
+        },
+        {
+          "eventId": "act1-card3",
+          "title": {
+            "fr": "Alerte sur les contrôles",
+            "en": "Controls alert"
+          },
+          "ref": {
+            "fr": "Carte 3",
+            "en": "Card 3"
+          },
+          "act": 1,
+          "winners": [
+            "Table 1",
+            "Table 2"
+          ],
+          "results": [
+            {
+              "team": "Table 1",
+              "rank": 1,
+              "choice": null,
+              "decidedBy": "none",
+              "tally": {
+                "A": 0,
+                "B": 0,
+                "C": 0
+              },
+              "total": 0,
+              "points": 0,
+              "seconds": 360
+            },
+            {
+              "team": "Table 2",
+              "rank": 1,
+              "choice": null,
+              "decidedBy": "none",
+              "tally": {
+                "A": 0,
+                "B": 0,
+                "C": 0
+              },
+              "total": 0,
+              "points": 0,
+              "seconds": 360
+            }
+          ]
+        },
+        {
+          "eventId": "act1-card4",
+          "title": {
+            "fr": "Article de presse",
+            "en": "Press article"
+          },
+          "ref": {
+            "fr": "Carte 4",
+            "en": "Card 4"
+          },
+          "act": 1,
+          "winners": [
+            "Table 1",
+            "Table 2"
+          ],
+          "results": [
+            {
+              "team": "Table 1",
+              "rank": 1,
+              "choice": null,
+              "decidedBy": "none",
+              "tally": {
+                "A": 0,
+                "B": 0,
+                "C": 0
+              },
+              "total": 0,
+              "points": 0,
+              "seconds": 360
+            },
+            {
+              "team": "Table 2",
+              "rank": 1,
+              "choice": null,
+              "decidedBy": "none",
+              "tally": {
+                "A": 0,
+                "B": 0,
+                "C": 0
+              },
+              "total": 0,
+              "points": 0,
+              "seconds": 360
+            }
+          ]
+        },
+        {
+          "eventId": "act2-step1",
+          "title": {
+            "fr": "Stabiliser ou investir ?",
+            "en": "Stabilise or invest?"
+          },
+          "ref": {
+            "fr": "Étape 1/4",
+            "en": "Step 1/4"
+          },
+          "act": 2,
+          "winners": [
+            "Table 1",
+            "Table 2"
+          ],
+          "results": [
+            {
+              "team": "Table 1",
+              "rank": 1,
+              "choice": null,
+              "decidedBy": "none",
+              "tally": {
+                "A": 0,
+                "B": 0,
+                "C": 0
+              },
+              "total": 0,
+              "points": 0,
+              "seconds": 33.1
+            },
+            {
+              "team": "Table 2",
+              "rank": 1,
+              "choice": null,
+              "decidedBy": "none",
+              "tally": {
+                "A": 0,
+                "B": 0,
+                "C": 0
+              },
+              "total": 0,
+              "points": 0,
+              "seconds": 33.1
+            }
+          ]
+        }
+      ],
+      "adjustments": [],
+      "log": [
+        {
+          "id": "log_2910dc309f3a7b57",
+          "ts": 1796984101637,
+          "type": "session_created",
+          "params": {
+            "name": "E-invoicing · Paris",
+            "teams": 2
+          }
+        },
+        {
+          "id": "log_836d6b2a053ce44b",
+          "ts": 1796984117184,
+          "type": "player_joined",
+          "params": {
+            "player": "Player One",
+            "team": "Table 1"
+          }
+        },
+        {
+          "id": "log_e7b2036dda74bd69",
+          "ts": 1796984123851,
+          "type": "player_joined",
+          "params": {
+            "player": "Player Two",
+            "team": "Table 2"
+          }
+        },
+        {
+          "id": "log_427dc0577c837ff8",
+          "ts": 1796984128890,
+          "type": "player_joined",
+          "params": {
+            "player": "Player Three",
+            "team": "Table 1"
+          }
+        },
+        {
+          "id": "log_5ed0f24363f3c34e",
+          "ts": 1796984128890,
+          "type": "roles_assigned",
+          "params": {
+            "team": "Table 1",
+            "players": 2
+          }
+        },
+        {
+          "id": "log_bc7a9a3078417bca",
+          "ts": 1796984134035,
+          "type": "player_joined",
+          "params": {
+            "player": "Player Four",
+            "team": "Table 2"
+          }
+        },
+        {
+          "id": "log_4e585bab430948ac",
+          "ts": 1796984134035,
+          "type": "roles_assigned",
+          "params": {
+            "team": "Table 2",
+            "players": 2
+          }
+        },
+        {
+          "id": "log_fab5d75cfce33000",
+          "ts": 1796984138768,
+          "type": "round_started",
+          "params": {
+            "team": "Table 1",
+            "event": "Factures rejetées",
+            "eventEn": "Rejected invoices",
+            "seconds": 360
+          }
+        },
+        {
+          "id": "log_8dce46d925b5c9fe",
+          "ts": 1796984138768,
+          "type": "round_started",
+          "params": {
+            "team": "Table 2",
+            "event": "Factures rejetées",
+            "eventEn": "Rejected invoices",
+            "seconds": 360
+          }
+        },
+        {
+          "id": "log_b6d650e4b7b0d694",
+          "ts": 1796984150451,
+          "type": "round_decided",
+          "params": {
+            "team": "Table 1",
+            "event": "Factures rejetées",
+            "eventEn": "Rejected invoices",
+            "choice": "A",
+            "by": "majority"
+          }
+        },
+        {
+          "id": "log_a12602f5892a9ec9",
+          "ts": 1796984162618,
+          "type": "round_decided",
+          "params": {
+            "team": "Table 2",
+            "event": "Factures rejetées",
+            "eventEn": "Rejected invoices",
+            "choice": "B",
+            "by": "majority"
+          }
+        },
+        {
+          "id": "log_8317aa5cda722869",
+          "ts": 1796984181486,
+          "type": "round_started",
+          "params": {
+            "team": "Table 1",
+            "event": "Factures rejetées",
+            "eventEn": "Rejected invoices",
+            "seconds": 360
+          }
+        },
+        {
+          "id": "log_9e19ff757659f97e",
+          "ts": 1796984181487,
+          "type": "round_started",
+          "params": {
+            "team": "Table 2",
+            "event": "Factures rejetées",
+            "eventEn": "Rejected invoices",
+            "seconds": 360
+          }
+        },
+        {
+          "id": "log_dfff5a241ae76fd9",
+          "ts": 1796984183953,
+          "type": "round_paused",
+          "params": {
+            "team": "Table 1"
+          }
+        },
+        {
+          "id": "log_0fcd7b58aa40990e",
+          "ts": 1796984183953,
+          "type": "round_paused",
+          "params": {
+            "team": "Table 2"
+          }
+        },
+        {
+          "id": "log_9bef41c768337680",
+          "ts": 1796984188524,
+          "type": "round_resumed",
+          "params": {
+            "team": "Table 1"
+          }
+        },
+        {
+          "id": "log_3a81585bf2e44b51",
+          "ts": 1796984188525,
+          "type": "round_resumed",
+          "params": {
+            "team": "Table 2"
+          }
+        },
+        {
+          "id": "log_10ff5a5bd1df7650",
+          "ts": 1796984195654,
+          "type": "round_time_changed",
+          "params": {
+            "team": "Table 1",
+            "seconds": 60
+          }
+        },
+        {
+          "id": "log_b379a6e1bf66f522",
+          "ts": 1796984195654,
+          "type": "round_time_changed",
+          "params": {
+            "team": "Table 2",
+            "seconds": 60
+          }
+        },
+        {
+          "id": "log_de168bee44970bf9",
+          "ts": 1796984199154,
+          "type": "round_decided",
+          "params": {
+            "team": "Table 1",
+            "event": "Factures rejetées",
+            "eventEn": "Rejected invoices",
+            "choice": "—",
+            "by": "none"
+          }
+        },
+        {
+          "id": "log_2a8fce4ae1c37e85",
+          "ts": 1796984199154,
+          "type": "round_decided",
+          "params": {
+            "team": "Table 2",
+            "event": "Factures rejetées",
+            "eventEn": "Rejected invoices",
+            "choice": "—",
+            "by": "none"
+          }
+        },
+        {
+          "id": "log_68a130735536f5c5",
+          "ts": 1797175964240,
+          "type": "table_claimed",
+          "params": {
+            "team": "Table 1"
+          }
+        },
+        {
+          "id": "log_ad98d3e46b32a9dd",
+          "ts": 1797176632965,
+          "type": "table_claimed",
+          "params": {
+            "team": "Table 2"
+          }
+        },
+        {
+          "id": "log_2881e94920456dd9",
+          "ts": 1797176695548,
+          "type": "round_started",
+          "params": {
+            "team": "Table 1",
+            "event": "DGFIP — incohérences",
+            "eventEn": "Tax authority — inconsistencies",
+            "seconds": 360
+          }
+        },
+        {
+          "id": "log_5e6e347581d90a41",
+          "ts": 1797176695548,
+          "type": "round_started",
+          "params": {
+            "team": "Table 2",
+            "event": "DGFIP — incohérences",
+            "eventEn": "Tax authority — inconsistencies",
+            "seconds": 360
+          }
+        },
+        {
+          "id": "log_9d2c86004a406fda",
+          "ts": 1797176717876,
+          "type": "round_decided",
+          "params": {
+            "team": "Table 1",
+            "event": "DGFIP — incohérences",
+            "eventEn": "Tax authority — inconsistencies",
+            "choice": "—",
+            "by": "none"
+          }
+        },
+        {
+          "id": "log_899e59a7202db368",
+          "ts": 1797176717877,
+          "type": "round_decided",
+          "params": {
+            "team": "Table 2",
+            "event": "DGFIP — incohérences",
+            "eventEn": "Tax authority — inconsistencies",
+            "choice": "—",
+            "by": "none"
+          }
+        },
+        {
+          "id": "log_082f53d2c86ec00e",
+          "ts": 1797176792530,
+          "type": "round_started",
+          "params": {
+            "team": "Table 1",
+            "event": "DGFIP — incohérences",
+            "eventEn": "Tax authority — inconsistencies",
+            "seconds": 360
+          }
+        },
+        {
+          "id": "log_6d670c10376f67d7",
+          "ts": 1797176792530,
+          "type": "round_started",
+          "params": {
+            "team": "Table 2",
+            "event": "DGFIP — incohérences",
+            "eventEn": "Tax authority — inconsistencies",
+            "seconds": 360
+          }
+        },
+        {
+          "id": "log_2df133c3a5a059c1",
+          "ts": 1797177074082,
+          "type": "round_paused",
+          "params": {
+            "team": "Table 2"
+          }
+        },
+        {
+          "id": "log_bbef5535c3f8454c",
+          "ts": 1797177075052,
+          "type": "round_resumed",
+          "params": {
+            "team": "Table 2"
+          }
+        },
+        {
+          "id": "log_3ecefca604f9b2d3",
+          "ts": 1797177116415,
+          "type": "round_decided",
+          "params": {
+            "team": "Table 1",
+            "event": "DGFIP — incohérences",
+            "eventEn": "Tax authority — inconsistencies",
+            "choice": "—",
+            "by": "none"
+          }
+        },
+        {
+          "id": "log_9441c37f6cd0c685",
+          "ts": 1797177116415,
+          "type": "round_decided",
+          "params": {
+            "team": "Table 2",
+            "event": "DGFIP — incohérences",
+            "eventEn": "Tax authority — inconsistencies",
+            "choice": "—",
+            "by": "none"
+          }
+        },
+        {
+          "id": "log_81bd378756a281d0",
+          "ts": 1797177252791,
+          "type": "round_started",
+          "params": {
+            "team": "Table 2",
+            "event": "Alerte sur les contrôles",
+            "eventEn": "Controls alert",
+            "seconds": 360
+          }
+        },
+        {
+          "id": "log_607e28970d8f1b7b",
+          "ts": 1797177309837,
+          "type": "round_decided",
+          "params": {
+            "team": "Table 2",
+            "event": "Alerte sur les contrôles",
+            "eventEn": "Controls alert",
+            "choice": "—",
+            "by": "none"
+          }
+        },
+        {
+          "id": "log_1fdb544c13e8604e",
+          "ts": 1797177851649,
+          "type": "round_started",
+          "params": {
+            "team": "Table 1",
+            "event": "Alerte sur les contrôles",
+            "eventEn": "Controls alert",
+            "seconds": 360
+          }
+        },
+        {
+          "id": "log_f3d38ba505963f40",
+          "ts": 1797177851650,
+          "type": "round_started",
+          "params": {
+            "team": "Table 2",
+            "event": "Alerte sur les contrôles",
+            "eventEn": "Controls alert",
+            "seconds": 360
+          }
+        },
+        {
+          "id": "log_25cb3185892d078a",
+          "ts": 1797178211680,
+          "type": "round_decided",
+          "params": {
+            "team": "Table 1",
+            "event": "Alerte sur les contrôles",
+            "eventEn": "Controls alert",
+            "choice": "—",
+            "by": "none"
+          }
+        },
+        {
+          "id": "log_b2d1196d8e950735",
+          "ts": 1797178211684,
+          "type": "round_decided",
+          "params": {
+            "team": "Table 2",
+            "event": "Alerte sur les contrôles",
+            "eventEn": "Controls alert",
+            "choice": "—",
+            "by": "none"
+          }
+        },
+        {
+          "id": "log_ad9ec39cb9d22678",
+          "ts": 1797178832920,
+          "type": "round_started",
+          "params": {
+            "team": "Table 1",
+            "event": "Article de presse",
+            "eventEn": "Press article",
+            "seconds": 360
+          }
+        },
+        {
+          "id": "log_cfc5277f6f81f55c",
+          "ts": 1797178832921,
+          "type": "round_started",
+          "params": {
+            "team": "Table 2",
+            "event": "Article de presse",
+            "eventEn": "Press article",
+            "seconds": 360
+          }
+        },
+        {
+          "id": "log_c25b8ecbbf35cdff",
+          "ts": 1797179192941,
+          "type": "round_decided",
+          "params": {
+            "team": "Table 1",
+            "event": "Article de presse",
+            "eventEn": "Press article",
+            "choice": "—",
+            "by": "none"
+          }
+        },
+        {
+          "id": "log_84140d4a8513d751",
+          "ts": 1797179192948,
+          "type": "round_decided",
+          "params": {
+            "team": "Table 2",
+            "event": "Article de presse",
+            "eventEn": "Press article",
+            "choice": "—",
+            "by": "none"
+          }
+        },
+        {
+          "id": "log_19ab2f43d23affbd",
+          "ts": 1797179515722,
+          "type": "round_started",
+          "params": {
+            "team": "Table 1",
+            "event": "Stabiliser ou investir ?",
+            "eventEn": "Stabilise or invest?",
+            "seconds": 360
+          }
+        },
+        {
+          "id": "log_ede1b26fdb85bf56",
+          "ts": 1797179515723,
+          "type": "round_started",
+          "params": {
+            "team": "Table 2",
+            "event": "Stabiliser ou investir ?",
+            "eventEn": "Stabilise or invest?",
+            "seconds": 360
+          }
+        },
+        {
+          "id": "log_ad4eb37e598455b5",
+          "ts": 1797179548814,
+          "type": "round_decided",
+          "params": {
+            "team": "Table 1",
+            "event": "Stabiliser ou investir ?",
+            "eventEn": "Stabilise or invest?",
+            "choice": "—",
+            "by": "none"
+          }
+        },
+        {
+          "id": "log_030273d0821938dc",
+          "ts": 1797179548815,
+          "type": "round_decided",
+          "params": {
+            "team": "Table 2",
+            "event": "Stabiliser ou investir ?",
+            "eventEn": "Stabilise or invest?",
+            "choice": "—",
+            "by": "none"
+          }
+        },
+        {
+          "id": "log_63e87ba2703cbc43",
+          "ts": 1797179953445,
+          "type": "session_ended",
+          "params": {}
+        }
+      ]
+    },
     {
       "id": "rec_7f0e4dc578c15dfd",
       "sessionId": "sess_77a9b6babb895a2a",

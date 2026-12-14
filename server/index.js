@@ -98,6 +98,45 @@ function clearTeamTimer(sessionId, teamId) {
   }
 }
 
+function closeTableVote(session, teamId) {
+  const round = game.closeRound(session, teamId, 'manual');
+  armTeamTimer(session, teamId);
+  notify(session, { type: round.status === 'arbitration' ? 'round_tied' : 'round_closed' }, teamId);
+}
+
+function finishTableRound(session, teamId) {
+  const done = game.finishRound(session, teamId);
+  clearTeamTimer(session.id, teamId);
+  if (done) notify(session, { type: 'team_done' }, teamId);
+  return done;
+}
+
+function launchCentralRound(session, eventId, durationSec) {
+  const rounds = session.teams.map((team) => team.round).filter(Boolean);
+  if (rounds.some((round) => round.status !== 'closed')) {
+    throw new game.GameError('central_round_pending', 'Clôturez les votes et les arbitrages avant de lancer une carte');
+  }
+  if (rounds.length) {
+    throw new game.GameError('central_decisions_pending', 'Validez les décisions avant de lancer une carte');
+  }
+  const event = game.nextCentralEvent(session);
+  if (!event || (eventId && eventId !== event.id)) {
+    throw new game.GameError('central_card_changed', 'La carte à lancer a changé');
+  }
+  const targets = session.teams.filter((team) => team.players.length);
+  if (targets.some((team) => !team.rolesAssignedAt)) {
+    throw new game.GameError('roles_pending', 'Distribuez les rôles avant de lancer la carte');
+  }
+  if (!targets.length) return { applied: 0, skipped: session.teams.length };
+
+  for (const team of targets) {
+    game.startRound(session, team.id, event.id, durationSec);
+    armTeamTimer(session, team.id);
+    notify(session, { type: 'round_started' }, team.id);
+  }
+  return { applied: targets.length, skipped: session.teams.length - targets.length };
+}
+
 /**
  * Un seul minuteur par table, qui couvre les deux échéances : la fin du vote
  * puis, en cas d'égalité, la fin de l'arbitrage du DG.
@@ -726,25 +765,14 @@ io.on('connection', (socket) => {
   handle('round:close', {
     scope: 'admin',
     run: (session, p, a, teamId) => {
-      game.closeRound(session, teamId, 'manual');
-      clearTeamTimer(session.id, teamId);
-      const team = game.getTeam(session, teamId);
-      if (team && team.round && team.round.status === 'arbitration') {
-        notify(session, { type: 'round_tied' }, teamId);
-        armTeamTimer(session, teamId);
-      } else {
-        notify(session, { type: 'round_closed' }, teamId);
-      }
+      closeTableVote(session, teamId);
     },
   });
 
   handle('round:finish', {
     scope: 'admin',
     run: (session, p, a, teamId) => {
-      const done = game.finishRound(session, teamId);
-      clearTeamTimer(session.id, teamId);
-      if (done) notify(session, { type: 'team_done' }, teamId);
-      return { done };
+      return { done: finishTableRound(session, teamId) };
     },
   });
 
@@ -773,18 +801,18 @@ io.on('connection', (socket) => {
       if ((session.edition || 'marseille') !== 'paris') {
         throw new game.GameError('wrong_edition', 'Les commandes centrales sont réservées au jeu de Paris');
       }
+      if (session.status === 'finished') throw new game.GameError('session_finished', 'Session terminée');
       const action = String(p.action || '');
+      if (action === 'start') return launchCentralRound(session, p.eventId, p.durationSec);
+      if (action === 'finish' && session.teams.some((team) => team.round && team.round.status !== 'closed')) {
+        throw new game.GameError('central_round_pending', 'Clôturez les votes et les arbitrages avant de valider les décisions');
+      }
       const teams = session.teams;
       let applied = 0;
       const skipped = [];
       for (const team of teams) {
         try {
-          if (action === 'start') {
-            if (team.round || !team.players.length) { skipped.push(team.id); continue; }
-            game.startRound(session, team.id, p.eventId, p.durationSec);
-            armTeamTimer(session, team.id);
-            notify(session, { type: 'round_started' }, team.id);
-          } else if (action === 'pause' && team.round && team.round.status === 'open' && !team.round.pausedAt) {
+          if (action === 'pause' && team.round && team.round.status === 'open' && !team.round.pausedAt) {
             game.pauseRound(session, team.id);
             clearTeamTimer(session.id, team.id);
             notify(session, { type: 'round_paused' }, team.id);
@@ -793,16 +821,9 @@ io.on('connection', (socket) => {
             armTeamTimer(session, team.id);
             notify(session, { type: 'round_resumed' }, team.id);
           } else if (action === 'close' && team.round && team.round.status === 'open') {
-            game.closeRound(session, team.id, 'manual');
-            clearTeamTimer(session.id, team.id);
-            if (team.round && team.round.status === 'arbitration') {
-              notify(session, { type: 'round_tied' }, team.id);
-              armTeamTimer(session, team.id);
-            } else notify(session, { type: 'round_closed' }, team.id);
+            closeTableVote(session, team.id);
           } else if (action === 'finish' && team.round && team.round.status === 'closed') {
-            const done = game.finishRound(session, team.id);
-            clearTeamTimer(session.id, team.id);
-            if (done) notify(session, { type: 'team_done' }, team.id);
+            finishTableRound(session, team.id);
           } else if (action === 'addTime' && team.round && ['open', 'arbitration'].includes(team.round.status)) {
             game.addTime(session, team.id, p.seconds);
             armTeamTimer(session, team.id);
@@ -846,6 +867,18 @@ io.on('connection', (socket) => {
   });
 
   /* ------------------------------------------------------- super animateur */
+
+  handle('super:assignRoles', {
+    run: (session) => {
+      if (session.status === 'finished') throw new game.GameError('session_finished', 'Session terminée');
+      const teams = session.teams.filter((team) => team.players.length && !team.rolesAssignedAt);
+      for (const team of teams) {
+        game.assignRoles(session, team.id);
+        notify(session, { type: 'roles_assigned' }, team.id);
+      }
+      return { applied: teams.length };
+    },
+  });
 
   handle('super:addTeam', {
     run: (session, p) => ({ teamId: game.addTeam(session, p.name).id }),
@@ -968,7 +1001,7 @@ io.on('connection', (socket) => {
       const audience = socket.data.audience || {};
       if (audience.role !== 'player') throw new game.GameError('forbidden', 'Réservé aux joueurs');
 
-      const out = game.vote(session, audience.teamId, audience.playerId, payload.choice);
+      const out = game.vote(session, audience.teamId, audience.playerId, payload.choice, payload);
       if (out.closed) {
         clearTeamTimer(session.id, audience.teamId);
         const team = game.getTeam(session, audience.teamId);

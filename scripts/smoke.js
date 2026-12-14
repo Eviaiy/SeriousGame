@@ -112,7 +112,102 @@ function track(socket) {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+async function checkParisCentralControls() {
+  const session = await post('/api/sessions', {
+    name: 'Smoke Paris',
+    edition: 'paris',
+    teamCount: 3,
+    teamSize: 3,
+  });
+  const host = await connect();
+  const hostTracker = track(host);
+  const joined = await call(host, 'super:join', {
+    sessionId: session.sessionId,
+    superKey: session.superKey,
+  });
+  hostTracker.state = joined.state;
+  const [first, second] = joined.state.events;
+  const [tableA, tableB, tableC] = session.teams;
+  const players = [];
+
+  async function addPlayer(name, teamId) {
+    const creds = await post(`/api/sessions/${session.code}/players`, { name, teamId });
+    const socket = await connect();
+    const tracker = track(socket);
+    players.push({ socket, tracker });
+    tracker.state = (await call(socket, 'player:join', creds)).state;
+    return { socket, tracker };
+  }
+
+  const a1 = await addPlayer('Ada', tableA.id);
+  const a2 = await addPlayer('Ben', tableA.id);
+  await addPlayer('Cam', tableA.id);
+  const b1 = await addPlayer('Dee', tableB.id);
+  const start = (eventId) => call(host, 'round:bulk', { action: 'start', eventId });
+  assert.ok(players.every(({ tracker }) => !tracker.state.me.role));
+  assert.strictEqual((await expectFail(a1.socket, 'super:assignRoles')).error, 'forbidden');
+  assert.strictEqual(
+    (await expectFail(host, 'round:bulk', { action: 'start', eventId: first.id })).error,
+    'roles_pending'
+  );
+  assert.strictEqual((await call(host, 'super:assignRoles')).applied, 2);
+  const assigned = await Promise.all(players.map(({ tracker }) =>
+    waitForState(tracker, (s) => Boolean(s.me.role), 'rôle distribué depuis la direction')
+  ));
+  assert.strictEqual(assigned.filter((s) => s.team.id === tableA.id && s.isDg).length, 1);
+  assert.strictEqual(assigned.find((s) => s.team.id === tableB.id).isDg, true);
+  assert.strictEqual((await call(host, 'super:assignRoles')).applied, 0);
+
+  assert.strictEqual((await start(first.id)).applied, 2);
+  const firstRound = (await waitForState(a1.tracker, (s) => s.round?.eventId === first.id, 'première carte')).round;
+  await call(a1.socket, 'player:vote', { choice: 'A' });
+  await call(a2.socket, 'player:vote', { choice: 'B' });
+  await call(host, 'round:pause', { teamId: tableB.id });
+  assert.strictEqual((await call(host, 'round:bulk', { action: 'close' })).applied, 2);
+  await Promise.all(players.map(({ tracker }) => waitForState(
+    tracker,
+    (s) => s.round?.status === (s.team.id === tableA.id ? 'arbitration' : 'closed'),
+    'clôture centrale reçue sur le poste joueur'
+  )));
+  for (const { socket } of players) {
+    assert.strictEqual((await expectFail(socket, 'player:vote', { choice: 'C' })).error, 'round_closed');
+  }
+  assert.strictEqual(
+    (await expectFail(host, 'round:bulk', { action: 'start', eventId: second.id })).error,
+    'central_round_pending'
+  );
+  const dg = players.find(({ tracker }) => tracker.state.team.id === tableA.id && tracker.state.isDg);
+  await call(dg.socket, 'player:arbitrate', { choice: 'A' });
+  await call(host, 'round:finish', { teamId: tableB.id });
+  const late = await addPlayer('Eli', tableC.id);
+  assert.strictEqual(late.tracker.state.isDg, true);
+  assert.strictEqual(hostTracker.state.nextCentralEventId, second.id);
+  assert.strictEqual(
+    (await expectFail(host, 'round:bulk', { action: 'start', eventId: second.id })).error,
+    'central_decisions_pending'
+  );
+  assert.strictEqual((await call(host, 'round:bulk', { action: 'finish' })).applied, 1);
+  assert.strictEqual((await start(second.id)).applied, 3);
+  await Promise.all(players.map(({ tracker }) => waitForState(
+    tracker,
+    (s) => s.round?.status === 'open' && s.round.eventId === second.id,
+    'carte suivante lancée depuis la direction'
+  )));
+  assert.strictEqual((await expectFail(b1.socket, 'player:vote', {
+    choice: 'A',
+    eventId: firstRound.eventId,
+    startedAt: firstRound.startedAt,
+  })).error, 'round_closed');
+
+  await call(host, 'round:bulk', { action: 'close' });
+  assert.strictEqual((await call(host, 'round:bulk', { action: 'finish' })).applied, 3);
+  host.close();
+  players.forEach(({ socket }) => socket.close());
+  step('Paris : rôles distribués par la direction, votes clos partout et carte suivante synchronisée');
+}
+
 async function main() {
+  await checkParisCentralControls();
   /* --------------------------------------------------------------- session */
   const created = await post('/api/sessions', {
     name: 'Smoke test',

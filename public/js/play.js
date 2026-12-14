@@ -220,6 +220,10 @@
     );
   }
 
+  function submitVote(round, choice) {
+    socket.callSafe('player:vote', { choice, eventId: round.eventId, startedAt: round.startedAt });
+  }
+
   function renderStage() {
     clear(stage);
     const round = state.round;
@@ -267,7 +271,7 @@
         /* La carte demande toujours la même chose ; la confirmation du vote
            vit dans la barre du bas, pas dans l'énoncé. */
         promptKey: 'play.chooseNow',
-        onChoose: (key) => socket.callSafe('player:vote', { choice: key }),
+        onChoose: (key) => submitVote(round, key),
       })
     );
     if (closed) shownClosed = round.no;
@@ -334,7 +338,7 @@
             class: `dock-choice${chosen ? ' selected' : ''}`,
             type: 'button',
             'aria-pressed': String(chosen),
-            onClick: () => socket.callSafe('player:vote', { choice: option.key }),
+            onClick: () => submitVote(round, option.key),
           },
           [
             h('span', { class: 'choice-key', text: option.key }),
