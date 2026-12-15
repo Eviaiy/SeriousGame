@@ -324,7 +324,9 @@
      feuille de style les affiche sur téléphone seulement, et masque alors les
      mêmes boutons dans la carte pour ne pas les proposer deux fois. */
   function renderDockChoices(round) {
-    const host = clear($('#dock-choices'));
+    const host = $('#dock-choices');
+    const scrollTop = host.scrollTop;
+    clear(host);
     const options = (round.event && round.event.options) || [];
     const open = voteOpen(round);
     document.body.classList.toggle('dock-vote', open && options.length > 0);
@@ -348,6 +350,7 @@
         )
       );
     });
+    host.scrollTop = scrollTop;
   }
 
   /* La page réserve la hauteur de la barre : elle change selon qu'elle porte
@@ -374,11 +377,8 @@
     renderDockChoices(round);
 
     if (round.status === 'arbitration') {
-      /* Sur téléphone la barre est étroite : un titre court et une consigne
-         courte, le détail reste dans le panneau d'arbitrage de la page. */
-      $('#dock-question').textContent = t('play.tie');
-      badge.textContent = '';
-      badge.className = 'badge hidden';
+      badge.textContent = t('play.tie');
+      badge.className = 'badge';
       hint.textContent = state.isDg ? t('play.tieDockDg') : t('play.tieDockWait');
     } else if (round.status === 'closed') {
       badge.textContent = t('play.closed');
@@ -421,8 +421,12 @@
     timer.update(state.round);
   });
 
-  /* Rotation de l'écran ou clavier refermé : la barre change de hauteur. */
-  window.addEventListener('resize', syncDockPad);
+  /* Le texte peut aussi revenir à la ligne après le chargement des polices. */
+  if (typeof window.ResizeObserver === 'function') {
+    new window.ResizeObserver(syncDockPad).observe(dock);
+  } else {
+    window.addEventListener('resize', syncDockPad);
+  }
 
   $('#btn-leave').addEventListener('click', () => {
     if (!window.confirm(t('play.leaveConfirm'))) return;

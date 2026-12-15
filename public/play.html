@@ -24,7 +24,7 @@
       })();
     </script>
   </head>
-  <body>
+  <body class="player-page">
     <header class="topbar">
       <div class="brand">
         <a class="tag" href="/" data-i18n="app.name" aria-label="Serious Game">Serious Game</a>
@@ -81,7 +81,7 @@
       <div id="dock-timer"></div>
       <div class="dock-status">
         <div class="dock-question" id="dock-question"></div>
-        <div class="dock-line">
+        <div class="dock-line" role="status" aria-atomic="true">
           <span class="badge" id="dock-badge">—</span>
           <span class="small muted" id="dock-hint"></span>
         </div>

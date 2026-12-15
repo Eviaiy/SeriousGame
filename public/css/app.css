@@ -2970,6 +2970,27 @@ body:has(.vote-dock:not(.hidden)) .toasts {
     padding: 9px 12px;
     gap: 10px;
   }
+  .player-page .dock-status {
+    display: contents;
+  }
+  .player-page .dock-line {
+    grid-column: 1 / -1;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+  }
+  .player-page .dock-line > :is(.badge, .small) {
+    overflow: visible;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .player-page .dock-actions:empty {
+    display: none;
+  }
+  .player-page .toasts,
+  .player-page:has(.vote-dock:not(.hidden)) .toasts {
+    top: calc(60px + env(safe-area-inset-top));
+    bottom: auto;
+  }
   /* trop étroit pour trois colonnes : les boutons de départage passent sur une
      ligne pleine largeur, plus facile à viser au pouce */
   .vote-dock.has-actions {
@@ -3006,12 +3027,15 @@ body:has(.vote-dock:not(.hidden)) .toasts {
     gap: 6px;
     grid-column: 1 / -1;
   }
-  body.dock-vote #stage .choice-box {
-    display: none;
+  .player-page .dock-choices:not(:empty) {
+    max-height: 36vh;
+    max-height: 36dvh;
+    overflow-y: auto;
   }
-  /* « Votez : A, B ou C » sous trois boutons de vote : la consigne se lit dans
-     les boutons eux-mêmes, la barre gagne une ligne d'écran. */
-  body.dock-vote .dock-line > .small {
+  .player-page .dock-choice {
+    flex-shrink: 0;
+  }
+  body.dock-vote #stage .choice-box {
     display: none;
   }
 }
